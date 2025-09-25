@@ -4,7 +4,11 @@ repos:
     rev: v8.18.1
     hooks:
       - id: gitleaks
-        args: ["detect", "--no-banner", "--redact", "--source=."]
+        name: Detect hardcoded secrets (Gitleaks)
+        entry: gitleaks detect
+        language: system
+        args: ["--no-banner", "--redact", "--source=."]
+        types: [text]
 
   # 🐍 Python security static analysis
   - repo: https://github.com/PyCQA/bandit
